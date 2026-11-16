@@ -179,7 +179,7 @@
 		$contact_name .= $contact_name_suffix ? escape($contact_name_suffix).' ' : null;
 	}
 	else {
-		$contact_name = $contact_organization;
+		$contact_name = escape($contact_organization);
 	}
 
 //show the content
@@ -235,10 +235,10 @@
 	echo "</div>\n";
 
 	if ($contact_title || $contact_organization) {
-		echo ($contact_title ? '<i>'.$contact_title.'</i>' : null).($contact_title && $contact_organization ? ', ' : null).($contact_organization ? '<strong>'.$contact_organization.'</strong>' : null)."\n";
+		echo ($contact_title ? '<i>'.escape($contact_title).'</i>' : null).($contact_title && $contact_organization ? ', ' : null).($contact_organization ? '<strong>'.escape($contact_organization).'</strong>' : null)."\n";
 	}
 	else {
-		echo $contact_note."\n";
+		echo escape($contact_note)."\n";
 	}
 
 	echo "<div class='grid' style='margin-top: 10px; grid-gap: 10px; grid-template-columns: auto;'>\n";
@@ -320,7 +320,7 @@
 	if ($contact_time_zone) {
 		echo "				<div class='box contact-details-label'>".$text['label-contact_time_zone']."</div>\n";
 		echo "				<div class='box'>";
-		echo $contact_time_zone."<br>\n";
+		echo escape($contact_time_zone)."<br>\n";
 		echo "				</div>\n";
 	}
 	//users (viewing contact)

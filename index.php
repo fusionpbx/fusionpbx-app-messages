@@ -670,32 +670,34 @@ if (count($message_content) == 3) {
 
 			//$message_from_orig = $message_from;
 
-			//original number with the domain name
-			$message_from = $message_from .'@'.$domain_name;
-			//$message_to_orig = $message_to;
+			//original number with the domain name (kept in a local variable so the
+			//domain is not appended again for each additional extension)
+			$message_from_local = $message_from .'@'.$domain_name;
 
 			//send to the assigned extension(s)
-			$message_to = $extension . '@'.$domain_name;
-			//$message_to = '1005@voip.domain.com';
+			$message_to_local = $extension . '@'.$domain_name;
 
-			//add debug info to the message
-			//$message_content = $message_content . ' - ' .$message_to_orig;
+			//header values must not contain line breaks because they would allow
+			//additional event headers (or commands) to be injected into the socket
+			$message_from_local = str_replace(["\r", "\n"], '', (string) $message_from_local);
+			$message_to_local = str_replace(["\r", "\n"], '', (string) $message_to_local);
+			$sip_profile = str_replace(["\r", "\n"], '', (string) ($sip_profile ?? ''));
+			$message_content = str_replace(["\r\n", "\r"], "\n", (string) $message_content);
 
 			//send the SIP message  (working)
 			$event = "sendevent CUSTOM\n";
 			$event .= "Event-Subclass: SMS::SEND_MESSAGE\n";
 			$event .= "proto: sip\n";
 			$event .= "dest_proto: sip\n";
-			$event .= "from: ".$message_from."\n";
-			$event .= "from_full: sip:".$message_from."\n";
-			$event .= "to: ".$message_to."\n";
-			$event .= "subject: sip:".$message_to."\n";
-			//$event .= "type: text/html\n";
+			$event .= "from: ".$message_from_local."\n";
+			$event .= "from_full: sip:".$message_from_local."\n";
+			$event .= "to: ".$message_to_local."\n";
+			$event .= "subject: sip:".$message_to_local."\n";
 			$event .= "type: text/plain\n";
 			$event .= "hint: the hint\n";
 			$event .= "replying: true\n";
 			$event .= "sip_profile: ".$sip_profile."\n";
-			$event .= "_body: ". $message_content;
+			$event .= "_body: ".$message_content;
 			event_socket_request($fp, $event);
 		}
 	}

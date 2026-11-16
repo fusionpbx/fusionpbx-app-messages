@@ -169,6 +169,13 @@
 			//add debug info to the message
 			//$message_content = $message_content . ' - ' .$message_to_orig;
 
+			//header values must not contain line breaks because they would allow
+			//additional event headers (or commands) to be injected into the socket
+			$message_from = str_replace(["\r", "\n"], '', (string) $message_from);
+			$message_to = str_replace(["\r", "\n"], '', (string) $message_to);
+			$sip_profile = str_replace(["\r", "\n"], '', (string) ($sip_profile ?? ''));
+			$message_text = str_replace(["\r\n", "\r"], "\n", (string) $message_text);
+
 			//send the SIP message  (working)
 			$event = "sendevent CUSTOM\n";
 			$event .= "Event-Subclass: SMS::SEND_MESSAGE\n";
@@ -182,11 +189,10 @@
 			$event .= "type: text/plain\n";
 			$event .= "hint: the hint\n";
 			$event .= "replying: true\n";
-			$event .= "sip_profile: ".($sip_profile ?? '')."\n";
-			$event .= "_body: ". $message_text;
+			$event .= "sip_profile: ".$sip_profile."\n";
+			$event .= "_body: ".$message_text;
 			event_socket_request($fp, $event);
 			unset($event);
-
 		}
 	}
 
