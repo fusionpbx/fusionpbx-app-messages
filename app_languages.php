@@ -1247,30 +1247,30 @@
 
 		$text['template-subject_inbound']['en-us'] = 'New message received from ${message_from}';
 		$text['template-subject_inbound']['en-gb'] = 'New message received from ${message_from}';
-		$text['template-subject_inbound']['ar-eg'] = 'New message received from ${message_from}';
-		$text['template-subject_inbound']['de-at'] = 'New message received from ${message_from}';
-		$text['template-subject_inbound']['de-ch'] = 'New message received from ${message_from}';
-		$text['template-subject_inbound']['de-de'] = 'New message received from ${message_from}';
-		$text['template-subject_inbound']['es-cl'] = 'New message received from ${message_from}';
-		$text['template-subject_inbound']['es-mx'] = 'New message received from ${message_from}';
-		$text['template-subject_inbound']['fr-ca'] = 'New message received from ${message_from}';
-		$text['template-subject_inbound']['fr-fr'] = 'New message received from ${message_from}';
-		$text['template-subject_inbound']['he-il'] = 'New message received from ${message_from}';
-		$text['template-subject_inbound']['it-it'] = 'New message received from ${message_from}';
-		$text['template-subject_inbound']['nl-nl'] = 'New message received from ${message_from}';
-		$text['template-subject_inbound']['pl-pl'] = 'New message received from ${message_from}';
-		$text['template-subject_inbound']['pt-br'] = 'New message received from ${message_from}';
-		$text['template-subject_inbound']['pt-pt'] = 'New message received from ${message_from}';
-		$text['template-subject_inbound']['ro-ro'] = 'New message received from ${message_from}';
-		$text['template-subject_inbound']['ru-ru'] = 'New message received from ${message_from}';
-		$text['template-subject_inbound']['sv-se'] = 'New message received from ${message_from}';
-		$text['template-subject_inbound']['uk-ua'] = 'New message received from ${message_from}';
-		$text['template-subject_inbound']['zh-cn'] = 'New message received from ${message_from}';
-		$text['template-subject_inbound']['ja-jp'] = 'New message received from ${message_from}';
-		$text['template-subject_inbound']['ko-kr'] = 'New message received from ${message_from}';
-		$text['template-subject_inbound']['el-gr'] = 'New message received from ${message_from}';
-		$text['template-subject_inbound']['ka-ge'] = 'New message received from ${message_from}';
-		$text['template-subject_inbound']['tr-tr'] = 'New message received from ${message_from}';
+		$text['template-subject_inbound']['ar-eg'] = 'رسالة جديدة مستلمة من ${message_from}';
+		$text['template-subject_inbound']['de-at'] = 'Neue Nachricht empfangen von ${message_from}';
+		$text['template-subject_inbound']['de-ch'] = 'Neue Nachricht empfangen von ${message_from}';
+		$text['template-subject_inbound']['de-de'] = 'Neue Nachricht empfangen von ${message_from}';
+		$text['template-subject_inbound']['es-cl'] = 'Nuevo mensaje recibido de ${message_from}';
+		$text['template-subject_inbound']['es-mx'] = 'Nuevo mensaje recibido de ${message_from}';
+		$text['template-subject_inbound']['fr-ca'] = 'Nouveau message reçu de ${message_from}';
+		$text['template-subject_inbound']['fr-fr'] = 'Nouveau message reçu de ${message_from}';
+		$text['template-subject_inbound']['he-il'] = 'הודעה חדשה התקבלה מ-${message_from}';
+		$text['template-subject_inbound']['it-it'] = 'Nuovo messaggio ricevuto da ${message_from}';
+		$text['template-subject_inbound']['nl-nl'] = 'Nieuw bericht ontvangen van ${message_from}';
+		$text['template-subject_inbound']['pl-pl'] = 'Nowa wiadomość odebrana od ${message_from}';
+		$text['template-subject_inbound']['pt-br'] = 'Nova mensagem recebida de ${message_from}';
+		$text['template-subject_inbound']['pt-pt'] = 'Nova mensagem recebida de ${message_from}';
+		$text['template-subject_inbound']['ro-ro'] = 'Mesaj nou primit de la ${message_from}';
+		$text['template-subject_inbound']['ru-ru'] = 'Новое сообщение от ${message_from}';
+		$text['template-subject_inbound']['sv-se'] = 'Nytt meddelande mottaget från ${message_from}';
+		$text['template-subject_inbound']['uk-ua'] = 'Нове повідомлення від ${message_from}';
+		$text['template-subject_inbound']['zh-cn'] = '收到来自 ${message_from} 的新消息';
+		$text['template-subject_inbound']['ja-jp'] = '${message_from} からの新着メッセージを受信';
+		$text['template-subject_inbound']['ko-kr'] = '${message_from} 님의 새 메시지 수신';
+		$text['template-subject_inbound']['el-gr'] = 'Νέο μήνυμα παραλήφθηκε από ${message_from}';
+		$text['template-subject_inbound']['ka-ge'] = 'ახალი შეტყობინება მიღებულია ${message_from}-ისგან';
+		$text['template-subject_inbound']['tr-tr'] = '${message_from} tarafından yeni mesaj alındı';
 
 		$text['template-inbound_heading']['en-us'] = 'New Message Received';
 		$text['template-inbound_heading']['en-gb'] = 'New Message Received';
@@ -1296,7 +1296,7 @@
 		$text['template-inbound_heading']['ja-jp'] = '新しいメッセージを受信しました';
 		$text['template-inbound_heading']['ko-kr'] = '새 메시지 수신됨';
 		$text['template-inbound_heading']['el-gr'] = 'Ελήφθη νέο μήνυμα';
-		$text['template-inbound_heading']['ka-ge'] = 'New Message Received';
+		$text['template-inbound_heading']['ka-ge'] = 'მიღებულია ახალი შეტყობინება';
 		$text['template-inbound_heading']['tr-tr'] = 'Yeni Mesaj Alındı';
 
 		$text['template-inbound_intro']['en-us'] = 'You have received a new message.';
@@ -1323,7 +1323,7 @@
 		$text['template-inbound_intro']['ja-jp'] = '新しいメッセージを受信しました。';
 		$text['template-inbound_intro']['ko-kr'] = '새 메시지를 수신하였습니다.';
 		$text['template-inbound_intro']['el-gr'] = 'Έχετε λάβει ένα νέο μήνυμα.';
-		$text['template-inbound_intro']['ka-ge'] = 'You have received a new message.';
+		$text['template-inbound_intro']['ka-ge'] = 'თქვენ მიიღეთ ახალი შეტყობინება.';
 		$text['template-inbound_intro']['tr-tr'] = 'Yeni bir mesaj aldınız.';
 
 		$text['template-inbound_from']['en-us'] = 'From';
@@ -1350,7 +1350,7 @@
 		$text['template-inbound_from']['ja-jp'] = '差出人';
 		$text['template-inbound_from']['ko-kr'] = '보낸 사람';
 		$text['template-inbound_from']['el-gr'] = 'Αποστολέας';
-		$text['template-inbound_from']['ka-ge'] = 'From';
+		$text['template-inbound_from']['ka-ge'] = 'ვისგან';
 		$text['template-inbound_from']['tr-tr'] = 'Gönderen';
 
 		$text['template-inbound_to']['en-us'] = 'To';
@@ -1377,7 +1377,7 @@
 		$text['template-inbound_to']['ja-jp'] = '宛先';
 		$text['template-inbound_to']['ko-kr'] = '수신자';
 		$text['template-inbound_to']['el-gr'] = 'Προς';
-		$text['template-inbound_to']['ka-ge'] = 'To';
+		$text['template-inbound_to']['ka-ge'] = 'ვის';
 		$text['template-inbound_to']['tr-tr'] = 'Kime';
 
 		$text['template-inbound_received']['en-us'] = 'Received';
@@ -1404,7 +1404,7 @@
 		$text['template-inbound_received']['ja-jp'] = '受信日時';
 		$text['template-inbound_received']['ko-kr'] = '수신됨';
 		$text['template-inbound_received']['el-gr'] = 'Ελήφθη';
-		$text['template-inbound_received']['ka-ge'] = 'Received';
+		$text['template-inbound_received']['ka-ge'] = 'მიღებულია';
 		$text['template-inbound_received']['tr-tr'] = 'Alındı';
 
 		$text['template-inbound_message']['en-us'] = 'Message';
@@ -1431,7 +1431,7 @@
 		$text['template-inbound_message']['ja-jp'] = 'メッセージ';
 		$text['template-inbound_message']['ko-kr'] = '메시지';
 		$text['template-inbound_message']['el-gr'] = 'Μήνυμα';
-		$text['template-inbound_message']['ka-ge'] = 'Message';
+		$text['template-inbound_message']['ka-ge'] = 'შეტყობინება';
 		$text['template-inbound_message']['tr-tr'] = 'Mesaj';
 
 		$text['template-footer']['en-us'] = 'This is an automated notification from your phone system.';
