@@ -34,18 +34,23 @@
 		exit;
 	}
 
+//this endpoint changes state (it sends messages) so require a POST request with a valid token
+	$token = new token;
+	if ($_SERVER['REQUEST_METHOD'] != 'POST' || !$token->validate('/app/messages/message_send.php')) {
+		echo "access denied";
+		exit;
+	}
+
 //add multi-lingual support
 	$language = new text;
 	$text = $language->get();
 
 //get http post variables and set them to php variables
-	if (!empty($_REQUEST) && is_array($_REQUEST)) {
-		//$message_from = $_REQUEST["message_from"];
-		//$message_to = $_REQUEST["message_to"];
-		$message_from = urldecode($_REQUEST["message_from"]);
-		$message_to = urldecode($_REQUEST["message_to"]);
-		$message_text = $_REQUEST["message_text"];
-		$message_media = $_FILES["message_media"];
+	if (!empty($_POST) && is_array($_POST)) {
+		$message_from = urldecode($_POST["message_from"] ?? '');
+		$message_to = urldecode($_POST["message_to"] ?? '');
+		$message_text = $_POST["message_text"] ?? '';
+		$message_media = $_FILES["message_media"] ?? '';
 	}
 
 //translate the %2b to a '+' and its already a plus preserve the + rather than converting it into a space
@@ -57,12 +62,9 @@
 	//}
 
 //send the message
-	if (!empty($_REQUEST) && count($_REQUEST) > 0 && (empty($_REQUEST["persistformvar"]) || strlen($_REQUEST["persistformvar"]) == 0)) {
+	if (!empty($_POST) && (empty($_POST["persistformvar"]) || strlen($_POST["persistformvar"]) == 0)) {
 		$message = new messages;
-		$message->send('sms', $message_from, $message_to, $message_text, $message_media);
+		$message->send('sms', $message_from ?? '', $message_to ?? '', $message_text ?? '', $message_media ?? '');
 	}
-
-//URL to send
-	// https://voip.fusionpbx.com/app/messages/message_send.php?message_from=12083334444&message_to=12083330000&message_text=bbb
 
 ?>
