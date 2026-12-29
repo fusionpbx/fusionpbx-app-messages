@@ -34,6 +34,10 @@
 		exit;
 	}
 
+//create a token for the send forms, message_send.php validates it
+	$token_object = new token;
+	$send_token = $token_object->create('/app/messages/message_send.php');
+
 //connect to the database
 	$database = database::new();
 
@@ -329,6 +333,7 @@
 		echo "		<tr>\n";
 		echo "			<td align='center' valign='middle'>\n";
 		echo "				<form id='message_new' method='post' enctype='multipart/form-data' action='message_send.php' target='message_new_frame'>\n";
+		echo "\t\t\t\t<input type='hidden' name='".$send_token['name']."' value='".$send_token['hash']."'>\n";
 		echo "				<span id='message_new_container'>\n";
 		echo "					<b>".$text['label-new_message']."</b><br /><br />\n";
 		echo "					<table width='100%'>\n";
@@ -417,6 +422,7 @@
 			//echo "<form id='message_reply' method='post' onsubmit='document.getElementById(\"message_text\").value = \"\";' enctype='multipart/form-data' action='message_send.php' target='message_reply_frame'>\n";
 			echo "<form id='message_reply' method='post' onsubmit='' enctype='multipart/form-data' action='message_send.php'>\n";
 			echo "<input type='hidden' name='message_update' id='message_update' value='".$message_update."'>\n";
+			echo "<input type='hidden' name='".$send_token['name']."' value='".$send_token['hash']."'>\n";
 
 			//echo "<div>\n";
 			//echo "	To <div id='div_message_to'>".escape($message_to)."</div>\n";
