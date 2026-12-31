@@ -163,7 +163,7 @@
 		echo "			".$text['label-start_date_time']."\n";
 		echo "		</div>\n";
 		echo "		<div class='field'>\n";
-		echo "			<input type='text' class='formfld datetimepicker' data-toggle='datetimepicker' data-target='#message_date_begin' onblur=\"$(this).datetimepicker('hide');$('#quick_select option').removeAttr('selected');\" style='min-width: 115px; width: 115px; max-width: 115px;' name='message_date_begin' id='message_date_begin' placeholder='".$text['label-from']."' value='".escape($message_date_begin ?? '')."'>\n";
+		echo "			" . datepicker::create(['type'=>'datetime','range'=>'start','onchange'=>"document.getElementById('quick_select').value = '';",'name'=>'message_date_begin','id'=>'message_date_begin','value'=>($message_date_begin ?? ''),'placeholder'=>$text['label-from'],'style'=>'min-width: 115px; width: 115px; max-width: 115px;']);
 		echo "		</div>\n";
 		echo "	</div>\n";
 
@@ -172,7 +172,7 @@
 		echo "			".$text['label-end_date_time']."\n";
 		echo "		</div>\n";
 		echo "		<div class='field'>\n";
-		echo "			<input type='text' class='formfld datetimepicker' data-toggle='datetimepicker' data-target='#message_date_end' onblur=\"$(this).datetimepicker('hide');$('#quick_select option').removeAttr('selected');\" style='min-width: 115px; width: 115px; max-width: 115px;' name='message_date_end' id='message_date_end' placeholder='".$text['label-to']."' value='".escape($message_date_end ?? '')."'>\n";
+		echo "			" . datepicker::create(['type'=>'datetime','range'=>'end','onchange'=>"document.getElementById('quick_select').value = '';",'name'=>'message_date_end','id'=>'message_date_end','value'=>($message_date_end ?? ''),'placeholder'=>$text['label-to'],'style'=>'min-width: 115px; width: 115px; max-width: 115px;']);
 		echo "		</div>\n";
 		echo "	</div>\n";
 
